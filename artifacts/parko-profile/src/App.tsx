@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, ShoppingBag, Globe } from "lucide-react";
 import { SiTiktok, SiInstagram, SiWhatsapp } from "react-icons/si";
 
-import avatarImg from "@/assets/avatar.png";
+import avatarImg from "@/assets/parko-logo.jpeg";
 
 const queryClient = new QueryClient();
 
@@ -48,18 +48,18 @@ const CONTENT = {
   }
 };
 
+const BRAND_BLUE = "#1e3fea";
+
 const SOCIALS = [
   {
     icon: SiTiktok,
     href: "https://www.tiktok.com/@parko.sa",
-    colors: "text-black",
-    bgHover: "hover:bg-gray-100"
+    bgHover: "hover:bg-blue-50"
   },
   {
     icon: SiInstagram,
     href: "https://www.instagram.com/parko.sa",
-    colors: "text-pink-600",
-    bgHover: "hover:bg-pink-50"
+    bgHover: "hover:bg-blue-50"
   }
 ];
 
@@ -90,17 +90,18 @@ function Home() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full relative overflow-hidden bg-gradient-to-b from-white via-white to-[#eef0fb] flex flex-col items-center px-4 sm:px-6 pt-4 pb-10">
+    <div className="min-h-[100dvh] w-full relative overflow-hidden bg-white flex flex-col items-center pb-10" style={{ background: `linear-gradient(to bottom, ${BRAND_BLUE} 0%, ${BRAND_BLUE} 380px, #ffffff 380px, #ffffff 100%)` }}>
 
-      {/* Blue Card */}
+      {/* Blue Section (full-width, rounded bottom only) */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="show"
-        className="w-full max-w-md bg-gradient-to-b from-[#1d3df0] to-[#2747ff] rounded-[2.5rem] shadow-2xl shadow-blue-500/20 px-6 pt-6 pb-10 flex flex-col items-center relative overflow-hidden"
+        className="w-full flex flex-col items-center px-5 pt-6 pb-12 rounded-b-[2.5rem] relative"
+        style={{ backgroundColor: BRAND_BLUE }}
       >
         {/* Top Bar */}
-        <div className="w-full flex justify-between items-center z-10 mb-6">
+        <div className="w-full max-w-md flex justify-between items-center z-10 mb-6">
           <button
             onClick={toggleLang}
             className="bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-md text-white text-sm font-medium px-4 py-1.5 rounded-full"
@@ -118,7 +119,7 @@ function Home() {
             <img
               src={avatarImg}
               alt="Parko"
-              className="w-full h-full rounded-2xl object-cover bg-white"
+              className="w-full h-full rounded-2xl object-cover"
             />
           </div>
         </motion.div>
@@ -160,7 +161,7 @@ function Home() {
             rel="noopener noreferrer"
             className={`w-[52px] h-[52px] bg-white rounded-2xl flex items-center justify-center shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${social.bgHover}`}
           >
-            <social.icon className={`w-6 h-6 ${social.colors}`} />
+            <social.icon className="w-6 h-6" style={{ color: BRAND_BLUE }} />
           </motion.a>
         ))}
       </motion.div>
