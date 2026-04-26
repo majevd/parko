@@ -173,37 +173,17 @@ function Home() {
         animate="show"
         className="w-full max-w-md flex flex-col items-center mt-6 px-1"
       >
-        {/* Link Cards */}
-        <motion.div variants={itemVariants} className="w-full grid grid-cols-2 gap-3 mb-4">
-          {/* Store Card */}
+        {/* Website Card + WhatsApp side-by-side */}
+        <motion.div variants={itemVariants} className="w-full grid grid-cols-2 gap-3 mb-8">
+          {/* Website Card (right in RTL) */}
           <a
             href="https://www.parko.sa"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col items-start justify-between bg-[#e8f5ee] rounded-[1.75rem] p-5 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 overflow-hidden h-36"
+            className="group relative flex flex-col items-start justify-between bg-gradient-to-br from-[#7c4dff] to-[#9d5cff] rounded-[1.75rem] p-5 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 overflow-hidden h-40"
           >
-            <div className="relative z-10 w-9 h-9 bg-emerald-500 rounded-full flex items-center justify-center shadow-sm text-white self-end">
-              <ShoppingBag className="w-4 h-4" />
-            </div>
-            <div className="relative z-10 mt-auto text-start w-full">
-              <div className="text-[10px] font-bold text-emerald-700/80 uppercase tracking-widest mb-1">
-                {content.storeLabel}
-              </div>
-              <div className="text-base font-bold text-gray-900 leading-tight">
-                {content.storeTitle}
-              </div>
-            </div>
-          </a>
-
-          {/* Website Card */}
-          <a
-            href="https://www.parko.sa"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative flex flex-col items-start justify-between bg-gradient-to-br from-[#7c4dff] to-[#9d5cff] rounded-[1.75rem] p-5 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 overflow-hidden h-36"
-          >
-            <div className="relative z-10 w-9 h-9 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center text-white self-end">
-              <Globe className="w-4 h-4" />
+            <div className="relative z-10 w-10 h-10 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center text-white self-end">
+              <Globe className="w-5 h-5" />
             </div>
             <div className="relative z-10 mt-auto text-start w-full">
               <div className="text-[10px] font-bold text-white/85 uppercase tracking-widest mb-1">
@@ -214,24 +194,27 @@ function Home() {
               </div>
             </div>
           </a>
-        </motion.div>
 
-        {/* WhatsApp Support Button */}
-        <motion.a
-          variants={itemVariants}
-          href={WHATSAPP_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full flex items-center gap-4 bg-gradient-to-br from-[#25d366] to-[#1ebe5a] rounded-[1.75rem] p-4 shadow-md hover:shadow-xl transition-all hover:-translate-y-0.5 mb-8"
-        >
-          <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-white shrink-0">
-            <SiWhatsapp className="w-6 h-6" />
-          </div>
-          <div className="flex-1 text-start">
-            <div className="text-white font-bold text-base leading-tight">{content.supportLabel}</div>
-            <div className="text-white/85 text-xs mt-0.5" dir="ltr">{WHATSAPP_NUMBER}</div>
-          </div>
-        </motion.a>
+          {/* WhatsApp Card (left in RTL) */}
+          <a
+            href={WHATSAPP_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex flex-col items-start justify-between bg-gradient-to-br from-[#25d366] to-[#1ebe5a] rounded-[1.75rem] p-5 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 overflow-hidden h-40"
+          >
+            <div className="relative z-10 w-10 h-10 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center text-white self-end">
+              <SiWhatsapp className="w-5 h-5" />
+            </div>
+            <div className="relative z-10 mt-auto text-start w-full">
+              <div className="text-[10px] font-bold text-white/85 uppercase tracking-widest mb-1">
+                {content.supportLabel}
+              </div>
+              <div className="text-base font-bold text-white leading-tight" dir="ltr">
+                {WHATSAPP_NUMBER}
+              </div>
+            </div>
+          </a>
+        </motion.div>
 
         {/* Footer */}
         <motion.div variants={itemVariants} className="text-center text-xs text-gray-400 font-medium">
