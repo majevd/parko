@@ -1,8 +1,13 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "XIxn269YFvjF6dTAR-vA9"
 uri = "file://artifacts/parko-profile/src/assets/avatar.png"
 type = "image"
 title = "Modern abstract monogram avatar"
+
+[[outputs]]
+id = "NnyIjk0YgG9Vqk9Qm7VBH"
+uri = "file://parko-site.tar.gz"
+type = "unspecified"
+title = "ملفات موقع باركو الجاهزة للرفع"
