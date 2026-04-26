@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "XIxn269YFvjF6dTAR-vA9"
+uri = "file://artifacts/parko-profile/src/assets/avatar.png"
+type = "image"
+title = "Modern abstract monogram avatar"
