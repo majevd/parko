@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, ShoppingBag, Globe } from "lucide-react";
+import { MapPin, ShoppingBag, Globe, Share2, Check } from "lucide-react";
 import { SiTiktok, SiInstagram, SiWhatsapp } from "react-icons/si";
 
 import avatarImg from "@/assets/parko-logo.jpeg";
@@ -29,6 +29,9 @@ const CONTENT = {
     websiteTitle: "زيارة الموقع",
     supportLabel: "الدعم الفني",
     supportSub: "تواصل معنا عبر واتساب",
+    shareTitle: "باركو — حلول مواقف ذكية",
+    shareText: "تابع باركو لحلول حماية مواقف السيارات",
+    shareCopied: "تم نسخ الرابط",
     footer: "© 2025 باركو — جميع الحقوق محفوظة"
   },
   en: {
@@ -44,6 +47,9 @@ const CONTENT = {
     websiteTitle: "Visit Website",
     supportLabel: "Customer Support",
     supportSub: "Chat with us on WhatsApp",
+    shareTitle: "Parko — Smart Parking Solutions",
+    shareText: "Check out Parko for smart parking barrier solutions",
+    shareCopied: "Link copied",
     footer: "© 2025 Parko — All Rights Reserved"
   }
 };
@@ -65,6 +71,7 @@ const SOCIALS = [
 
 function Home() {
   const [lang, setLang] = useState<"ar" | "en">("ar");
+  const [copied, setCopied] = useState(false);
   const content = CONTENT[lang];
 
   useEffect(() => {
@@ -74,6 +81,30 @@ function Home() {
 
   const toggleLang = () => {
     setLang((prev) => (prev === "ar" ? "en" : "ar"));
+  };
+
+  const handleShare = async () => {
+    const url = typeof window !== "undefined" ? window.location.href : "https://parko.sa";
+    const shareData = {
+      title: content.shareTitle,
+      text: content.shareText,
+      url,
+    };
+    try {
+      if (typeof navigator !== "undefined" && (navigator as any).share) {
+        await (navigator as any).share(shareData);
+        return;
+      }
+    } catch {
+      // user cancelled or share failed — fall through to clipboard
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore
+    }
   };
 
   const containerVariants = {
@@ -102,12 +133,21 @@ function Home() {
       >
         {/* Top Bar */}
         <div className="w-full max-w-md flex justify-between items-center z-10 mb-6">
-          <button
-            onClick={toggleLang}
-            className="bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-md text-white text-sm font-medium px-4 py-1.5 rounded-full"
-          >
-            {content.langLabel}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={toggleLang}
+              className="bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-md text-white text-sm font-medium px-4 py-1.5 rounded-full"
+            >
+              {content.langLabel}
+            </button>
+            <button
+              onClick={handleShare}
+              aria-label="Share"
+              className="bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-md text-white w-9 h-9 rounded-full flex items-center justify-center"
+            >
+              <Share2 className="w-4 h-4" />
+            </button>
+          </div>
           <div className="text-white font-extrabold text-2xl tracking-tight" style={{ fontFamily: "'Tajawal', 'Inter', sans-serif" }}>
             باركو
           </div>
@@ -221,6 +261,22 @@ function Home() {
           {content.footer}
         </motion.div>
       </motion.div>
+
+      {/* Copied Toast */}
+      <AnimatePresence>
+        {copied && (
+          <motion.div
+            initial={{ opacity: 0, y: 30, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 200, damping: 20 }}
+            className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-gray-900/95 text-white text-sm font-medium px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 z-50 backdrop-blur-md"
+          >
+            <Check className="w-4 h-4 text-green-400" />
+            <span>{content.shareCopied}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
