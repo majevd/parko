@@ -10,10 +10,10 @@ title = "Modern abstract monogram avatar"
 id = "NnyIjk0YgG9Vqk9Qm7VBH"
 uri = "file://parko-site.tar.gz"
 type = "unspecified"
-title = "ملفات باركو المحدثة (مع زر المشاركة)"
+title = "نسخة Vercel / Netlify (محدثة)"
 
 [[outputs]]
 id = "CFZqRMk9X273CN47qV7AL"
 uri = "file://parko-github-pages.tar.gz"
 type = "unspecified"
-title = "ملفات باركو الجاهزة لـ GitHub Pages"
+title = "نسخة GitHub Pages (محدثة)"

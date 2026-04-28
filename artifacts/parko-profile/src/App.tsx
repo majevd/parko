@@ -84,7 +84,7 @@ function Home() {
   };
 
   const handleShare = async () => {
-    const url = typeof window !== "undefined" ? window.location.href : "https://parko.sa";
+    const url = typeof window !== "undefined" ? window.location.href : "https://parko-sa.com";
     const shareData = {
       title: content.shareTitle,
       text: content.shareText,
@@ -217,7 +217,7 @@ function Home() {
         <motion.div variants={itemVariants} className="w-full grid grid-cols-2 gap-3 mb-8">
           {/* Website Card (right in RTL) */}
           <a
-            href="https://www.parko.sa"
+            href="https://www.parko-sa.com"
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex flex-col items-start justify-between bg-gradient-to-br from-[#7c4dff] to-[#9d5cff] rounded-[1.75rem] p-5 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 overflow-hidden h-40"
